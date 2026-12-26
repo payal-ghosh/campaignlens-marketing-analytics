@@ -1,0 +1,6 @@
+date,campaign_id,segment,impressions,clicks,conversions,spend_inr,revenue_inr
+2026-06-01,GOLD,all,1000,50,5,500.00,1500.00
+2026-06-01,ORPHAN,all,10,5,1,5.00,0.00
+2026-06-01,GOLD,odd,10,50,5,5.00,0.00
+2026-06-02,GOLD,all,10,5,1,5.00,0.00
+2026-06-01,GOLD,all,1000,50,5,500.00,1500.00

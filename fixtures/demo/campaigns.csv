@@ -1,0 +1,5 @@
+campaign_id,name,channel,objective,start_date,end_date
+C01,Lunch search,Search,Orders,2026-05-01,2026-06-29
+C02,Dinner search,Search,Orders,2026-05-01,2026-06-29
+C03,Festival reels,Social,Orders,2026-05-16,2026-06-15
+C04,Neighbourhood stories,Social,Awareness,2026-05-01,2026-06-29
