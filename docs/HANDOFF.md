@@ -1,9 +1,15 @@
 # Handoff
 
-**What it is:** a local campaign analytics tool. Python and DuckDB. Nothing is deployed.
+**What it is:** a local campaign analytics tool. Python, DuckDB, Streamlit. Nothing is deployed.
 
-**Exists:** `src/campaignlens/` with `validate.py` (file checks), `store.py` (staging, reconciliation, snapshot swap), `schema.sql` (tables and views), `queries.py` (filters, totals, comparison) and `fixtures.py` (simulated data, seed 42).
+**Layout:** `run.py` (commands), `app.py` (viewer), `src/campaignlens/` with `validate.py` (file checks), `store.py` (staging and snapshot swap), `schema.sql` (tables and views), `queries.py` (filters and measures), `export.py`, `fixtures.py`, `cli.py`.
 
-**Checked by hand only:** the demo fixture loads, loading it again changes nothing, and the planted spend spike on 10 June 2026 is flagged.
+**Run and test:** see the README.
 
-**Missing:** `cli.py`, exports (CSV, Excel, offline HTML, `summary_v1` JSON), the viewer, tests, pinned dependencies and full documentation.
+**Decisions**
+- SQL holds every calculation. The viewer, exports and report only format its results.
+- Only the active snapshot is kept. Its ID comes from the two input files.
+- DuckDB lets one process write while no other reads, so a refresh fails cleanly while a page is loading. Run it again.
+- `summary_v1` is a contract with DraftLane. Changing a field means a new version number.
+
+**Done:** M01 to M10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).

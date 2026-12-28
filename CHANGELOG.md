@@ -1,0 +1,6 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+- File validation with quarantine, reconciled snapshots and SQL measures.
+- Viewer with filters, period comparison, spend alerts and completeness.
+- CSV, Excel, offline HTML and `summary_v1` exports.
