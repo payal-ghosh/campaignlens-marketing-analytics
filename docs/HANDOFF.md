@@ -4,6 +4,8 @@
 
 **Layout:** `run.py` (commands), `app.py` (viewer), `src/campaignlens/` with `validate.py` (file checks), `store.py` (staging and snapshot swap), `schema.sql` (tables and views), `queries.py` (filters and measures), `export.py`, `fixtures.py`, `cli.py`.
 
+**Look:** neutral surfaces, thin borders and tinted status labels, modelled on the ReUI component library (reui.io). None of its code is used. Light and dark follow the system setting.
+
 **Run and test:** see the README.
 
 **Decisions**

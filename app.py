@@ -67,7 +67,7 @@ def page(snapshot):
         columns = st.columns(6)
         for column, m in zip(columns, ("spend_inr", "revenue_inr", "conversions", "ctr", "cpa", "roas")):
             column.metric(NAMES[m], show(m, total[m]),
-                          None if change["reason"] else show_change(m, change["changes"][m]), delta_color="off")
+                          None if change["reason"] else show_change(m, change["changes"][m]), delta_color="off", border=True)
         before = f"{change['period'].start} to {change['period'].end}"
         st.caption(f"No change is shown against {before}. {change['reason']}" if change["reason"]
                    else f"Changes are against {before}.")
@@ -75,7 +75,7 @@ def page(snapshot):
         st.subheader("Daily spend by channel")
         daily = pd.DataFrame(queries.summary(db, filters, "day", "channel"))
         spend = daily.assign(spend=daily["spend_inr"].astype(float)).pivot(index="day", columns="channel", values="spend")
-        st.line_chart(spend, y_label="Spend, ₹", color=[COLOURS[channels.index(name) % 3] for name in spend.columns])
+        st.container(border=True).line_chart(spend, y_label="Spend, ₹", color=[COLOURS[channels.index(name) % 3] for name in spend.columns])
 
         st.subheader("Comparison")
         for title, key in (("Channel", "channel"), ("Segment", "segment")):

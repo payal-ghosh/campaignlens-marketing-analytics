@@ -6,20 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CampaignLens report, 2026-05-01 to 2026-06-29</title>
 <style>
-  :root { --ink: #191919; --quiet: #5f5f5f; --line: #dedede; --series-0: #257de0; --series-1: #f47230; }
-  body { font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #fff; margin: 0 auto; max-width: 72rem; padding: 1rem; }
-  h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
-  .notice { border: 1px solid var(--line); padding: .6rem .9rem; border-radius: 6px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; margin: 0; }
-  .tiles div { border: 1px solid var(--line); border-radius: 6px; padding: .75rem; }
-  dt, caption, .quiet { color: var(--quiet); } .tiles dd { margin: 0; font-size: 1.35rem; }
-  .tiles small { display: block; font-size: .85rem; color: var(--quiet); }
-  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-  caption { text-align: left; padding-bottom: .4rem; }
-  th, td { text-align: left; padding: .4rem .8rem .4rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  :root { color-scheme: light dark; --background: #fff; --foreground: #0a0a0a; --muted: #f5f5f5; --quiet: #636363; --border: #e5e5e5; --series-0: #257de0; --series-1: #f47230; }
+  @media (prefers-color-scheme: dark) { :root { --background: #0a0a0a; --foreground: #fafafa; --muted: #1c1c1c; --quiet: #a3a3a3; --border: #2b2b2b; --series-0: #338ced; --series-1: #e76624; } }
+  body { font: 14px/1.55 Inter, "Segoe UI", system-ui, sans-serif; color: var(--foreground); background: var(--background); margin: 0 auto; max-width: 72rem; padding: 1.25rem; }
+  h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; } h2 { font-size: 1rem; font-weight: 600; margin-top: 2rem; }
+  .notice, .tiles div, .scroll { border: 1px solid var(--border); border-radius: .875rem; }
+  .notice { padding: .75rem 1rem; background: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin: 0; }
+  .tiles div { padding: .9rem 1rem; }
+  dt, caption, .quiet { color: var(--quiet); } .tiles dd { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+  .tiles small { display: block; font-size: .8rem; font-weight: 400; color: var(--quiet); }
+  .scroll { overflow-x: auto; margin-bottom: 1rem; } table { border-collapse: collapse; width: 100%; }
+  caption { text-align: left; padding: .7rem 1rem; font-weight: 500; }
+  th, td { text-align: left; padding: .55rem .8rem; border-top: 1px solid var(--border); white-space: nowrap; }
+  th { background: var(--muted); color: var(--quiet); font-weight: 500; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  svg { width: 100%; min-width: 40rem; height: auto; } svg text { font-size: 12px; fill: var(--quiet); }
-  .line { fill: none; stroke-width: 2; } .key { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; }
+  svg { width: 100%; min-width: 40rem; height: auto; padding: .75rem; box-sizing: border-box; } svg text { font-size: 11px; fill: var(--quiet); } svg line { stroke: var(--border); }
+  .line { fill: none; stroke-width: 2; } .key { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; }
 </style>
 </head>
 <body>
@@ -48,7 +51,7 @@
 <h2>Daily spend by channel</h2>
 <p><span class="key" style="background: var(--series-0)"></span>Search&ensp;<span class="key" style="background: var(--series-1)"></span>Social&ensp;</p>
 <div class="scroll"><svg viewBox="0 0 800 250" role="img" aria-label="Daily spend by channel. The same figures are in rows.csv.">
-  <line x1="60" x2="780" y1="220" y2="220" stroke="#dedede"/><line x1="60" x2="780" y1="20" y2="20" stroke="#dedede"/>
+  <line x1="60" x2="780" y1="220" y2="220"/><line x1="60" x2="780" y1="20" y2="20"/>
   <text x="54" y="224" text-anchor="end">₹0</text><text x="0" y="14">₹8,547.61</text>
   <text x="60" y="242">2026-05-01</text><text x="780" y="242" text-anchor="end">2026-06-29</text>
   
