@@ -1,6 +1,7 @@
 """Analyst commands. The viewer only reads."""
 import argparse
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,6 +22,7 @@ def default_store():
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="run.py", description="CampaignLens local campaign analytics")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("view", help="open the read-only page on this computer only")
     commands.add_parser("demo", help="load the simulated demo data")
     commands.add_parser("fixtures", help="regenerate the simulated files")
     commands.add_parser("reset", help="delete the local store only")
@@ -37,6 +39,9 @@ def main(argv=None):
     out.add_argument("--campaign", dest="campaign_id")
     out.add_argument("--segment")
     args = parser.parse_args(argv)
+    if args.command == "view":
+        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(ROOT / "app.py"),
+                                "--server.address", "127.0.0.1", "--server.port", "8603"])
     store = Store(default_store())
     try:
         if args.command == "fixtures":

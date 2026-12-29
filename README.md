@@ -1,6 +1,6 @@
 # CampaignLens
 
-[Watch the recorded demo](https://payal-ghosh.github.io/project-demos/#campaignlens)
+[Watch the CampaignLens demo](https://payal-ghosh.github.io/campaignlens-marketing-analytics/)
 
 CampaignLens compares paid campaigns by channel, campaign and audience segment, and points out days that need a closer look. An analyst loads two CSV files. A viewer filters the figures in a browser or opens the exported report.
 
@@ -22,7 +22,7 @@ Installation needs the internet. Everything after it runs offline.
 
 ```powershell
 python run.py demo
-python -m streamlit run app.py
+python run.py view
 ```
 
 Open http://127.0.0.1:8603. The viewer listens on this computer only and cannot change data.
@@ -68,6 +68,10 @@ powershell -File tests\check_excel.ps1 docs\sample\workbook.xlsx
 ```
 
 The second command needs Microsoft Excel. It recalculates the workbook and compares it with the SQL totals. [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) links each requirement to its test and lists what is unverified.
+
+## Host a public demo
+
+`cloud_app.py` is the entry point for Streamlit Community Cloud. It builds the made-up demo data on the first visit, then shows the same read-only page. Choose this repository, branch `work/initial-build`, file `cloud_app.py` and Python 3.12. It has been tested on this project's own computer, not yet on the service.
 
 ## Limitations
 

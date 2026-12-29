@@ -7,3 +7,4 @@
 - Light and dark styling modelled on ReUI.
 - Refined responsive ReUI-inspired layouts and verified desktop, phone, dark mode and core workflows.
 - Reset filter values explicitly so the dropdowns and totals stay in sync.
+- A public demo version for free hosting, and a demo page of its own in `docs/`.

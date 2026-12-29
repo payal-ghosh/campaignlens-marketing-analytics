@@ -14,6 +14,10 @@
 - DuckDB lets one process write while no other reads, so a refresh fails cleanly while a page is loading. Run it again.
 - `summary_v1` is a contract with DraftLane. Changing a field means a new version number.
 
+**Public version:** `cloud_app.py`. `.streamlit/config.toml` must not set a port, because Streamlit's service expects its own; `tests/test_cloud.py` checks this. Use `run.py view` locally: plain `streamlit run` listens on every network interface.
+
+**Demo page:** `docs/index.html`, `demo.mp4` and `demo.jpg`. It stands alone and belongs to this project only. GitHub Pages can serve it from the `docs` folder of `work/initial-build`; after that, every push to the branch updates it.
+
 **Done:** M01 to M10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.

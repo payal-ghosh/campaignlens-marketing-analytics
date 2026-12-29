@@ -15,7 +15,7 @@ Tests are in `tests/`; the ID is part of each test name.
 | M09 | CSV, Excel, HTML and SQL agree | `test_M09_*`; `check_excel.ps1` matched all 11 totals in Microsoft Excel on 28 December 2026 |
 | M10 | Aggregate-only feed | `test_M10_*` |
 | C01 | Repeatable load, scoped reset | `test_M02_*`, `test_C01_*`; clean install **not verified** |
-| C02 | Localhost, read-only viewer | `.streamlit/config.toml`; the viewer opens the database read-only |
+| C02 | Localhost, read-only viewer | `run.py view` binds to 127.0.0.1; `cloud_app.py` is the public version; the viewer opens the database read-only |
 | C03 | 25 MiB and 100,000-row limits | `test_C03_*` |
 | C04 | Unicode, exact money, formula-safe text | `test_C04_*` |
 | C05 | Empty, no-match and error states; 360 and 1366 px | `test_M05_viewer_states`, `docs/screenshots/`. Keyboard and screen-reader use **not tested** |
