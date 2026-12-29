@@ -15,3 +15,5 @@
 - `summary_v1` is a contract with DraftLane. Changing a field means a new version number.
 
 **Done:** M01 to M10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
+
+**Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.

@@ -73,3 +73,5 @@ The second command needs Microsoft Excel. It recalculates the workbook and compa
 - Differences between campaigns do not show that one caused more sales.
 - A segment missing from every day of a campaign cannot be detected.
 - The first paid days after a free period can raise an alert, as the demo shows on 8 and 9 May.
+
+**Latest interface checks:** [Desktop, phone and dark mode](docs/UI_VERIFICATION.md), with updated screenshots.

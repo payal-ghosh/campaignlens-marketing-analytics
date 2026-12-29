@@ -5,3 +5,4 @@
 - Viewer with filters, period comparison, spend alerts and completeness.
 - CSV, Excel, offline HTML and `summary_v1` exports.
 - Light and dark styling modelled on ReUI.
+- Refined responsive ReUI-inspired layouts and verified desktop, phone, dark mode and core workflows.

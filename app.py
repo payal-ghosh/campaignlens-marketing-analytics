@@ -3,6 +3,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import altair as alt
 import duckdb
 import pandas as pd
 import streamlit as st
@@ -19,6 +20,7 @@ COLOURS = ["#257de0", "#f47230", "#00b894"]
 
 st.set_page_config(page_title="CampaignLens", layout="wide")
 st.title("CampaignLens")
+st.caption("Campaign performance / Spend, returns and data quality")
 
 store = Store(default_store())
 
@@ -64,10 +66,11 @@ def page(snapshot):
             return
 
         change = queries.compare(db, filters)
-        columns = st.columns(6)
-        for column, m in zip(columns, ("spend_inr", "revenue_inr", "conversions", "ctr", "cpa", "roas")):
-            column.metric(NAMES[m], show(m, total[m]),
-                          None if change["reason"] else show_change(m, change["changes"][m]), delta_color="off", border=True)
+        with st.container(horizontal=True, horizontal_alignment="distribute"):
+            for m in ("spend_inr", "revenue_inr", "conversions", "ctr", "cpa", "roas"):
+                st.metric(NAMES[m], show(m, total[m]),
+                          None if change["reason"] else show_change(m, change["changes"][m]),
+                          delta_color="off", border=True, width=150)
         before = f"{change['period'].start} to {change['period'].end}"
         st.caption(f"No change is shown against {before}. {change['reason']}" if change["reason"]
                    else f"Changes are against {before}.")
@@ -75,7 +78,15 @@ def page(snapshot):
         st.subheader("Daily spend by channel")
         daily = pd.DataFrame(queries.summary(db, filters, "day", "channel"))
         spend = daily.assign(spend=daily["spend_inr"].astype(float)).pivot(index="day", columns="channel", values="spend")
-        st.container(border=True).line_chart(spend, y_label="Spend, ₹", color=[COLOURS[channels.index(name) % 3] for name in spend.columns])
+        # No bound scales: wheel and touch gestures should scroll the report.
+        points = spend.rename_axis("Date").reset_index().melt("Date", var_name="Channel", value_name="Spend")
+        plot = alt.Chart(points).mark_line(strokeWidth=2).encode(
+            x=alt.X("Date:T", title=None), y=alt.Y("Spend:Q", title="Spend, ₹", scale=alt.Scale(zero=True)),
+            color=alt.Color("Channel:N", scale=alt.Scale(domain=channels, range=COLOURS),
+                            legend=alt.Legend(orient="top")),
+            tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Channel:N", alt.Tooltip("Spend:Q", format=",.2f")],
+        ).properties(height=280)
+        st.container(border=True).altair_chart(plot)
 
         st.subheader("Comparison")
         for title, key in (("Channel", "channel"), ("Segment", "segment")):
