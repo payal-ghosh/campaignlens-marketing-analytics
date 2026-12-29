@@ -1,5 +1,7 @@
 # CampaignLens
 
+[Watch the recorded demo](https://payal-ghosh.github.io/project-demos/#campaignlens)
+
 CampaignLens compares paid campaigns by channel, campaign and audience segment, and points out days that need a closer look. An analyst loads two CSV files. A viewer filters the figures in a browser or opens the exported report.
 
 **Status:** working local prototype on simulated data only. No advertising account is connected and no result here describes a real campaign. The Power BI version has not been built.
