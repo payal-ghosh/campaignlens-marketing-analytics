@@ -27,3 +27,7 @@ No page overflow, clipped form controls, browser script errors or external HTTP 
 ## Limits
 
 Phone checks use Chromium touch emulation. Physical iOS/Android devices, Safari, Firefox and screen readers were not checked. Existing product limitations remain in the README.
+
+## Filter reset correction, 29 December 2026
+
+Reset now assigns the full date range and All to each filter, rather than deleting widget state. This fixes the browser displaying Social while showing totals for all channels. All 24 automated tests passed again; the 1366px light, 360px light and 390px dark browser checks passed with assertions that all three dropdowns visibly return to All.

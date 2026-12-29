@@ -30,9 +30,9 @@ def measure_table(rows, **keys):
                           **{NAMES[m]: show(m, r[m]) for m in TOTALS + RATIOS}} for r in rows])
 
 
-def reset_filters():
-    for name in ("period", "channel", "campaign", "segment"):
-        st.session_state.pop(name, None)
+def reset_filters(first, last):
+    # Deleting widget keys leaves the old selections visible in the browser.
+    st.session_state.update(period=(first, last), channel=ALL, campaign=ALL, segment=ALL)
 
 
 @st.cache_data(show_spinner="Preparing files")
@@ -55,7 +55,7 @@ def page(snapshot):
         campaign = c.selectbox("Campaign", [ALL, *campaigns], key="campaign",
                                format_func=lambda i: f"{i}, {campaigns[i]}" if i in campaigns else i)
         segment = d.selectbox("Segment", [ALL, *segments], key="segment")
-        st.button("Reset filters", on_click=reset_filters)
+        st.button("Reset filters", on_click=reset_filters, args=(first, last))
         if len(period) != 2:
             st.info("Choose an end date to see the figures.")
             return

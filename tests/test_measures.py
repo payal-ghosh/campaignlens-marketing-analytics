@@ -164,6 +164,9 @@ class DemoTests(unittest.TestCase):
         self.assertIn("No data matches", app.warning[0].value)
         app.button[0].click().run()
         self.assertEqual(app.metric[0].value, "₹244,912.42")
+        for key in ("channel", "campaign", "segment"):
+            self.assertEqual(app.selectbox(key=key).value, "All")
+        self.assertEqual(app.date_input(key="period").value, (date(2026, 5, 1), date(2026, 6, 29)))
         self.assertIn("No data has been loaded", self.app(Store(self.dir / "none")).info[0].value)
         broken = Store(self.dir / "broken")
         broken.root.mkdir()
