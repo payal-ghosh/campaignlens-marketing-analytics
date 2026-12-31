@@ -1,6 +1,6 @@
 # Handoff
 
-**What it is:** a local campaign analytics tool. Python, DuckDB, Streamlit. Nothing is deployed.
+**What it is:** a local campaign analytics tool. Python, DuckDB, Streamlit. The app is live at https://payal-campaignlens.streamlit.app.
 
 **Layout:** `run.py` (commands), `app.py` (viewer), `src/campaignlens/` with `validate.py` (file checks), `store.py` (staging and snapshot swap), `schema.sql` (tables and views), `queries.py` (filters and measures), `export.py`, `fixtures.py`, `cli.py`.
 

@@ -1,6 +1,6 @@
 # CampaignLens
 
-[Watch the CampaignLens demo](https://payal-ghosh.github.io/campaignlens-marketing-analytics/)
+[Try CampaignLens](https://payal-campaignlens.streamlit.app) or [watch the CampaignLens demo](https://payal-ghosh.github.io/campaignlens-marketing-analytics/)
 
 CampaignLens compares paid campaigns by channel, campaign and audience segment, and points out days that need a closer look. An analyst loads two CSV files. A viewer filters the figures in a browser or opens the exported report.
 
