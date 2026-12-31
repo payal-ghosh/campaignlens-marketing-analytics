@@ -9,18 +9,20 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
-from campaignlens import queries  # noqa: E402
+from campaignlens import pictures, queries  # noqa: E402
 from campaignlens.cli import default_store  # noqa: E402
 from campaignlens.export import GLOSSARY, NAMES, export, show, show_change  # noqa: E402
 from campaignlens.queries import RATIOS, TOTALS, Filters  # noqa: E402
 from campaignlens.store import Store  # noqa: E402
 
 ALL = "All"
-COLOURS = ["#257de0", "#f47230", "#00b894"]
+COLOURS = ["#d4ff3a", "#8fe3ff", "#ffb03a"]
+JUMP, JUMP_COLOUR = "Above its limit", "#ff3d81"
 
 st.set_page_config(page_title="CampaignLens", layout="wide")
-st.title("CampaignLens")
-st.caption("Campaign performance / Spend, returns and data quality")
+st.html("<style>h1, h2, h3 { font-stretch: 118%; } [data-testid=stCaptionContainer] { opacity: 1; } [data-testid=stCaptionContainer] * { color: #fff !important; opacity: 1; }"
+        " [data-testid=stTable] th { color: #d4ff3a; } [data-testid=stMetric] { background: #0b1240; }</style>")
+st.title("Where the money went")
 
 store = Store(default_store())
 
@@ -43,7 +45,7 @@ def workbook(snapshot_id, filters):
 
 
 def page(snapshot):
-    st.info(f"Simulated data. Snapshot {snapshot['snapshot_id']}, refreshed {snapshot['loaded_at']}.")
+    st.caption(f"Simulated data. Snapshot {snapshot['snapshot_id']}, refreshed {snapshot['loaded_at']}.")
     with store.connect() as db:
         campaigns = dict(db.execute("SELECT campaign_id, name FROM campaigns ORDER BY 1").fetchall())
         channels = [r[0] for r in db.execute("SELECT DISTINCT channel FROM campaigns ORDER BY 1").fetchall()]
@@ -70,31 +72,37 @@ def page(snapshot):
             for m in ("spend_inr", "revenue_inr", "conversions", "ctr", "cpa", "roas"):
                 st.metric(NAMES[m], show(m, total[m]),
                           None if change["reason"] else show_change(m, change["changes"][m]),
-                          delta_color="off", border=True, width=150)
+                          delta_color="off", border=True, width=155)
         before = f"{change['period'].start} to {change['period'].end}"
         st.caption(f"No change is shown against {before}. {change['reason']}" if change["reason"]
                    else f"Changes are against {before}.")
 
+        alerts, gaps = queries.anomalies(db, filters), queries.missing(db, filters)
         st.subheader("Daily spend by channel")
-        daily = pd.DataFrame(queries.summary(db, filters, "day", "channel"))
-        spend = daily.assign(spend=daily["spend_inr"].astype(float)).pivot(index="day", columns="channel", values="spend")
+        jumps = {(alert["day"], alert["channel"]) for alert in alerts}
+        points = pd.DataFrame([{"Date": pd.Timestamp(r["day"]), "Channel": r["channel"], "Spend": float(r["spend_inr"]),
+                                "Colour": JUMP if (r["day"], r["channel"]) in jumps else r["channel"]}
+                               for r in queries.summary(db, filters, "day", "channel")])
         # No bound scales: wheel and touch gestures should scroll the report.
-        points = spend.rename_axis("Date").reset_index().melt("Date", var_name="Channel", value_name="Spend")
-        plot = alt.Chart(points).mark_line(strokeWidth=2).encode(
-            x=alt.X("Date:T", title=None), y=alt.Y("Spend:Q", title="Spend, ₹", scale=alt.Scale(zero=True)),
-            color=alt.Color("Channel:N", scale=alt.Scale(domain=channels, range=COLOURS),
-                            legend=alt.Legend(orient="top")),
+        plot = alt.Chart(points).mark_bar(binSpacing=.6).encode(
+            x=alt.X("yearmonthdate(Date):T", title=None, axis=alt.Axis(grid=False, format="%d %b")),
+            y=alt.Y("Spend:Q", title="Spend, ₹"),
+            color=alt.Color("Colour:N", title=None, legend=alt.Legend(orient="top"),
+                            scale=alt.Scale(domain=[*channels, JUMP], range=[*COLOURS[:len(channels)], JUMP_COLOUR])),
             tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Channel:N", alt.Tooltip("Spend:Q", format=",.2f")],
-        ).properties(height=280)
-        st.container(border=True).altair_chart(plot)
+        ).properties(height=360)
+        st.altair_chart(plot)
 
+        st.subheader("Money in, money back")
+        st.caption("The dark disc is what a campaign cost. The coloured one is the revenue it brought.")
+        by_campaign = queries.summary(db, filters, "campaign_id", "name")
+        discs = pictures.discs([(r["name"], r["spend_inr"], r["revenue_inr"]) for r in by_campaign])
+        st.markdown(discs, unsafe_allow_html=True)  # st.html drops SVG; the names are escaped
         st.subheader("Comparison")
         for title, key in (("Channel", "channel"), ("Segment", "segment")):
             st.table(measure_table(queries.summary(db, filters, key), **{key: title}).set_index(title))
-        st.table(measure_table(queries.summary(db, filters, "campaign_id", "name"),
-                               campaign_id="ID", name="Campaign").set_index("ID"))
+        st.table(measure_table(by_campaign, campaign_id="ID", name="Campaign").set_index("ID"))
 
-        alerts, gaps = queries.anomalies(db, filters), queries.missing(db, filters)
         st.subheader("Spend alerts")
         st.caption("Based on each campaign's total daily spend, whatever segment is chosen.")
         for alert in alerts:

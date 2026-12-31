@@ -8,26 +8,19 @@ gatherUsageStats = false
 toolbarMode = "viewer"
 
 [theme]
-font = "Inter, 'Segoe UI', sans-serif"
-baseFontSize = 14
-baseRadius = "0.5rem"
-buttonRadius = "0.5rem"
+base = "dark"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap, 'Segoe UI', sans-serif"
+baseFontSize = 15
+baseRadius = "none"
+buttonRadius = "none"
 showWidgetBorder = true
-headingFontWeights = [600, 600, 600]
-headingFontSizes = ["1.6rem", "1.15rem", "1rem"]
-metricValueFontSize = "1.3rem"
-chartCategoricalColors = ["#257de0", "#f47230", "#00a888"]
-
-[theme.light]
-primaryColor = "#171717"
-backgroundColor = "#fafafa"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#0a0a0a"
-borderColor = "#e5e5e5"
-
-[theme.dark]
-primaryColor = "#e5e5e5"
-backgroundColor = "#0a0a0a"
-secondaryBackgroundColor = "#1c1c1c"
-textColor = "#fafafa"
-borderColor = "#2b2b2b"
+headingFontWeights = [900, 900, 800]
+headingFontSizes = ["4rem", "2.2rem", "1.3rem"]
+metricValueFontSize = "1.2rem"
+metricValueFontWeight = 800
+primaryColor = "#d4ff3a"
+backgroundColor = "#1a35ff"
+secondaryBackgroundColor = "#0b1240"
+textColor = "#ffffff"
+borderColor = "#6f80ff"
+chartCategoricalColors = ["#d4ff3a", "#8fe3ff", "#ff3d81"]

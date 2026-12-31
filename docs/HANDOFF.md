@@ -4,7 +4,7 @@
 
 **Layout:** `run.py` (commands), `app.py` (viewer), `src/campaignlens/` with `validate.py` (file checks), `store.py` (staging and snapshot swap), `schema.sql` (tables and views), `queries.py` (filters and measures), `export.py`, `fixtures.py`, `cli.py`.
 
-**Look:** neutral surfaces, thin borders and tinted status labels, modelled on the ReUI component library (reui.io). None of its code is used. Light and dark follow the system setting.
+**Look:** electric blue, lime and pink, wide Archivo lettering. Daily spend is a skyline, and a bar turns pink when a campaign passed its limit that day. Discs compare what each campaign cost with what it brought. The discs come from `pictures.py`; colours and fonts are in `.streamlit/config.toml`. There is one colour scheme, not a dark one. Fonts load from Google Fonts, with a system font as the fallback.
 
 **Run and test:** see the README.
 
@@ -20,4 +20,4 @@
 
 **Done:** M01 to M10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.
+**Latest interface checks:** [Desktop and phone](UI_VERIFICATION.md), with updated screenshots.
